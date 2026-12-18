@@ -360,6 +360,14 @@
                 }
               },
               "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  }
+                ]
+              },
               "widgetType": "bar",
               "encodings": {
                 "x": {
@@ -442,10 +450,27 @@
                 "color": {
                   "fieldName": "risk_grade",
                   "legend": {
+                    "hide": false,
                     "hideTitle": true
                   },
                   "scale": {
-                    "type": "categorical"
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "MEDIUM",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      },
+                      {
+                        "value": "LOW",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 10
+                        }
+                      }
+                    ]
                   }
                 },
                 "label": {
@@ -486,7 +511,13 @@
                       "expression": "`total_balance`"
                     }
                   ],
-                  "disaggregated": true
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`customer_name`"
+                    }
+                  ]
                 }
               }
             ],
@@ -503,24 +534,30 @@
               "encodings": {
                 "columns": [
                   {
-                    "fieldName": "branch_name"
+                    "fieldName": "branch_name",
+                    "headerTooltip": "branch name",
+                    "displayName": "Agences"
                   },
                   {
-                    "fieldName": "customer_name"
+                    "fieldName": "customer_name",
+                    "displayName": "Clients"
                   },
                   {
-                    "fieldName": "total_balance"
+                    "fieldName": "total_balance",
+                    "displayName": "total balance"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 1
+                    }
                   }
                 ]
               },
               "data": {
                 "queryName": "main_query"
-              },
-              "specExtensions": {
-                "widgetBackgroundColor": {
-                  "light": "#FFFFFF",
-                  "dark": "#262626"
-                }
               }
             }
           },
@@ -584,10 +621,27 @@
                 "color": {
                   "fieldName": "branch_name",
                   "legend": {
-                    "position": "right"
+                    "position": "right",
+                    "title": "Agences"
                   },
                   "scale": {
-                    "type": "categorical"
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Ahmedabad Corporate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 10
+                        }
+                      },
+                      {
+                        "value": "Mumbai Main",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      }
+                    ]
                   }
                 },
                 "label": {
@@ -651,10 +705,27 @@
                 "color": {
                   "fieldName": "branch_name",
                   "legend": {
-                    "position": "right"
+                    "position": "right",
+                    "title": "Agences"
                   },
                   "scale": {
-                    "type": "categorical"
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Bangalore Tech Park",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      },
+                      {
+                        "value": "Mumbai Main",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 10
+                        }
+                      }
+                    ]
                   }
                 },
                 "label": {
@@ -718,9 +789,9 @@
                 "y": {
                   "fieldName": "sum(total_transaction_amount)",
                   "axis": {
+                    "hideTitle": true,
                     "hideLabels": false,
-                    "hideGrid": false,
-                    "hideTitle": true
+                    "hideGrid": false
                   },
                   "displayName": "Montant des transactions",
                   "scale": {
@@ -729,8 +800,41 @@
                 },
                 "color": {
                   "fieldName": "branch_name",
+                  "legend": {
+                    "hide": true
+                  },
                   "scale": {
-                    "type": "categorical"
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Ahmedabad Corporate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      },
+                      {
+                        "value": "Bangalore Tech Park",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      },
+                      {
+                        "value": "Delhi Central",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      },
+                      {
+                        "value": "Mumbai Main",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      }
+                    ]
                   }
                 },
                 "label": {
@@ -792,12 +896,23 @@
                 }
               },
               "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  }
+                ]
+              },
               "widgetType": "bar",
               "encodings": {
                 "x": {
                   "fieldName": "gateway_name",
                   "axis": {
-                    "hideLabels": false,
                     "hideTitle": true
                   },
                   "scale": {
@@ -934,7 +1049,7 @@
               "frame": {
                 "showTitle": true,
                 "title": {
-                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Transactions par type device</span></span>",
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Transactions par appareil</span></span>",
                   "fields": []
                 }
               },
@@ -953,10 +1068,33 @@
                 "color": {
                   "fieldName": "device_type",
                   "legend": {
+                    "hide": false,
                     "hideTitle": true
                   },
                   "scale": {
-                    "type": "categorical"
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "POS",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 10
+                        }
+                      },
+                      {
+                        "value": "ATM",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 7
+                        }
+                      },
+                      {
+                        "value": "Desktop",
+                        "color": {
+                          "themeColorType": "widgetBorderColor"
+                        }
+                      }
+                    ]
                   }
                 },
                 "label": {
