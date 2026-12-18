@@ -1,0 +1,1001 @@
+{
+  "datasets": [
+    {
+      "name": "06e8a3a2",
+      "displayName": "total_customers",
+      "queryLines": [
+        "SELECT COUNT(DISTINCT customer_id) AS total_customers\r\n",
+        "FROM banking.gold.vue_client_360;"
+      ]
+    },
+    {
+      "name": "8c590377",
+      "displayName": "total_deposits",
+      "queryLines": [
+        "SELECT SUM(total_balance) AS total_deposits\r\n",
+        "FROM banking.gold.vue_client_360;"
+      ]
+    },
+    {
+      "name": "070b13b8",
+      "displayName": "total_transactions",
+      "queryLines": [
+        "SELECT SUM(total_transactions) AS total_transactions\r\n",
+        "FROM banking.gold.vue_client_360;"
+      ]
+    },
+    {
+      "name": "e4ecfd83",
+      "displayName": "high risk customers",
+      "queryLines": [
+        "SELECT COUNT(*) AS high_risk_customers\r\n",
+        "FROM banking.gold.vue_client_360\r\n",
+        "WHERE risk_grade = 'HIGH';"
+      ]
+    },
+    {
+      "name": "a7681a19",
+      "displayName": "customer segment distribution",
+      "queryLines": [
+        "SELECT customer_segment, COUNT(*) AS customers\r\n",
+        "FROM banking.gold.vue_client_360\r\n",
+        "GROUP BY customer_segment;"
+      ]
+    },
+    {
+      "name": "ad614e77",
+      "displayName": "Credit risk distribution",
+      "queryLines": [
+        "SELECT risk_grade, COUNT(*) AS customers\r\n",
+        "FROM banking.gold.vue_client_360\r\n",
+        "GROUP BY risk_grade;"
+      ]
+    },
+    {
+      "name": "33e68ba0",
+      "displayName": "Top Customers",
+      "queryLines": [
+        "SELECT customer_name, branch_name, total_balance\r\n",
+        "FROM banking.gold.vue_client_360\r\n",
+        "ORDER BY total_balance DESC\r\n",
+        "LIMIT 10;"
+      ]
+    },
+    {
+      "name": "e87b9ffc",
+      "displayName": "Branch Deposit",
+      "queryLines": [
+        "SELECT branch_name, total_deposits\r\n",
+        "FROM banking.gold.performance_agence\r\n",
+        "ORDER BY total_deposits DESC;"
+      ]
+    },
+    {
+      "name": "390fce20",
+      "displayName": "Branch Customers",
+      "queryLines": [
+        "SELECT branch_name, total_customers\r\n",
+        "FROM banking.gold.performance_agence\r\n",
+        "ORDER BY total_customers DESC;"
+      ]
+    },
+    {
+      "name": "a7745647",
+      "displayName": "Branch Transaction",
+      "queryLines": [
+        "SELECT branch_name, total_transaction_amount\r\n",
+        "FROM banking.gold.performance_agence\r\n",
+        "ORDER BY total_transaction_amount DESC;"
+      ]
+    },
+    {
+      "name": "ee12bfeb",
+      "displayName": "Gateway Transaction",
+      "queryLines": [
+        "SELECT\r\n",
+        "    gateway_name,\r\n",
+        "    SUM(successful_transactions) AS successful_transactions,\r\n",
+        "    SUM(failed_transactions) AS failed_transactions\r\n",
+        "FROM banking.gold.`résumé_transactions_par_canal`\r\n",
+        "GROUP BY gateway_name;"
+      ]
+    },
+    {
+      "name": "52648768",
+      "displayName": "Device Transaction",
+      "queryLines": [
+        "SELECT\r\n",
+        "    device_type,\r\n",
+        "    SUM(total_transactions) AS total_transactions\r\n",
+        "FROM banking.gold.`résumé_transactions_par_canal`\r\n",
+        "GROUP BY device_type;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "c367a85e",
+      "displayName": "Tableau de bord exécutif",
+      "layout": [
+        {
+          "widget": {
+            "name": "total-customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "06e8a3a2",
+                  "fields": [
+                    {
+                      "name": "sum(total_customers)",
+                      "expression": "SUM(`total_customers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Clients au total</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_customers)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "specExtensions": {
+                "widgetBackgroundColor": {
+                  "light": "#FFFFFF",
+                  "dark": "#262626"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "total-deposit",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8c590377",
+                  "fields": [
+                    {
+                      "name": "sum(total_deposits)",
+                      "expression": "SUM(`total_deposits`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Dépôts au total</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_deposits)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "specExtensions": {
+                "widgetBackgroundColor": {
+                  "light": "#FFFFFF",
+                  "dark": "#262626"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "total-transactions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "070b13b8",
+                  "fields": [
+                    {
+                      "name": "sum(total_transactions)",
+                      "expression": "SUM(`total_transactions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Transactions au total</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_transactions)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "specExtensions": {
+                "widgetBackgroundColor": {
+                  "light": "#FFFFFF",
+                  "dark": "#262626"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "high-risk-customer",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e4ecfd83",
+                  "fields": [
+                    {
+                      "name": "sum(high_risk_customers)",
+                      "expression": "SUM(`high_risk_customers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Clients à haut risque</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(high_risk_customers)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "specExtensions": {
+                "widgetBackgroundColor": {
+                  "light": "#FFFFFF",
+                  "dark": "#262626"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "5e0086ed",
+      "displayName": "Aperçu des clients",
+      "layout": [
+        {
+          "widget": {
+            "name": "segment-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7681a19",
+                  "fields": [
+                    {
+                      "name": "customer_segment",
+                      "expression": "`customer_segment`"
+                    },
+                    {
+                      "name": "sum(customers)",
+                      "expression": "SUM(`customers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Répartition des segments</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "customer_segment",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(customers)",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "displayName": "Nombre de clients",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "risk-grade-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ad614e77",
+                  "fields": [
+                    {
+                      "name": "sum(customers)",
+                      "expression": "SUM(`customers`)"
+                    },
+                    {
+                      "name": "risk_grade",
+                      "expression": "`risk_grade`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Répartition des niveaux de risque</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(customers)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "fieldName": "risk_grade",
+                  "legend": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top-customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "33e68ba0",
+                  "fields": [
+                    {
+                      "name": "branch_name",
+                      "expression": "`branch_name`"
+                    },
+                    {
+                      "name": "customer_name",
+                      "expression": "`customer_name`"
+                    },
+                    {
+                      "name": "total_balance",
+                      "expression": "`total_balance`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Meilleurs clients</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "branch_name"
+                  },
+                  {
+                    "fieldName": "customer_name"
+                  },
+                  {
+                    "fieldName": "total_balance"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "specExtensions": {
+                "widgetBackgroundColor": {
+                  "light": "#FFFFFF",
+                  "dark": "#262626"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "ac12aa31",
+      "displayName": "Performance des agences",
+      "layout": [
+        {
+          "widget": {
+            "name": "total-deposit",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e87b9ffc",
+                  "fields": [
+                    {
+                      "name": "sum(total_deposits)",
+                      "expression": "SUM(`total_deposits`)"
+                    },
+                    {
+                      "name": "branch_name",
+                      "expression": "`branch_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Dépôts par agence</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(total_deposits)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "fieldName": "branch_name",
+                  "legend": {
+                    "position": "right"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "total-customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "390fce20",
+                  "fields": [
+                    {
+                      "name": "sum(total_customers)",
+                      "expression": "SUM(`total_customers`)"
+                    },
+                    {
+                      "name": "branch_name",
+                      "expression": "`branch_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Clients par agence</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(total_customers)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "fieldName": "branch_name",
+                  "legend": {
+                    "position": "right"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "a69d31c9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7745647",
+                  "fields": [
+                    {
+                      "name": "branch_name",
+                      "expression": "`branch_name`"
+                    },
+                    {
+                      "name": "sum(total_transaction_amount)",
+                      "expression": "SUM(`total_transaction_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Transactions par agence</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "branch_name",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_transaction_amount)",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideGrid": false,
+                    "hideTitle": true
+                  },
+                  "displayName": "Montant des transactions",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "branch_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "0a46748f",
+      "displayName": "Performance des agences",
+      "layout": [
+        {
+          "widget": {
+            "name": "463ecc4d",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ee12bfeb",
+                  "fields": [
+                    {
+                      "name": "gateway_name",
+                      "expression": "`gateway_name`"
+                    },
+                    {
+                      "name": "successful_transactions",
+                      "expression": "`successful_transactions`"
+                    },
+                    {
+                      "name": "failed_transactions",
+                      "expression": "`failed_transactions`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Transactions par gataway</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "gateway_name",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "successful_transactions"
+                    },
+                    {
+                      "fieldName": "failed_transactions"
+                    }
+                  ],
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 9,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "624bc48c",
+            "queries": [
+              {
+                "name": "dashboards/01f1fa480a4310e6a8f9e7ddcd1d61be/datasets/01f1fad967521872b48638a858340eab_gateway_name",
+                "query": {
+                  "datasetName": "ee12bfeb",
+                  "fields": [
+                    {
+                      "name": "gateway_name",
+                      "expression": "`gateway_name`"
+                    },
+                    {
+                      "name": "gateway_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Filtre par gataway</span></span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "gateway_name",
+                    "queryName": "dashboards/01f1fa480a4310e6a8f9e7ddcd1d61be/datasets/01f1fad967521872b48638a858340eab_gateway_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 9,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "3a4ed35e",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;color: #172B4D;\">Performance des agences</span></span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "total-transaction",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "52648768",
+                  "fields": [
+                    {
+                      "name": "sum(total_transactions)",
+                      "expression": "SUM(`total_transactions`)"
+                    },
+                    {
+                      "name": "device_type",
+                      "expression": "`device_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size:20px;font-weight:600;color:#172B4D\">Transactions par type device</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(total_transactions)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "fieldName": "device_type",
+                  "legend": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 1,
+            "width": 3,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F5F7FA",
+        "dark": "#1E2028"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#262626"
+      },
+      "widgetBorderColor": {
+        "light": "#E3E8EF",
+        "dark": "#333A45"
+      },
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
