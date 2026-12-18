@@ -859,7 +859,7 @@
     },
     {
       "name": "0a46748f",
-      "displayName": "Performance des agences",
+      "displayName": "Analyse des canaux de paiement",
       "layout": [
         {
           "widget": {
@@ -1009,7 +1009,7 @@
               "encodings": {
                 "text": {
                   "lines": [
-                    "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;color: #172B4D;\">Performance des agences</span></span>"
+                    "<span style=\"text-align:center;display:block\"><span style=\"font-size:24px;color:#172B4D\">Analyse des canaux de paiement</span></span>"
                   ],
                   "fields": []
                 }
