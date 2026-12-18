@@ -1,5 +1,3 @@
-# NeoBank – Projet de données bancaires
-
 ## 1. Présentation du projet
 
 C'est mini-projet qui consiste à mieux organiser et exploiter les données fictive d'une banque à l'aide de Databricks.
