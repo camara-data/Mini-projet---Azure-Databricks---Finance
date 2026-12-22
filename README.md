@@ -1,4 +1,4 @@
-# Mini-projet Databricks – Analyse des données bancaires
+# Mini-projet Databricks
 
 ## 1. Présentation du projet
 
