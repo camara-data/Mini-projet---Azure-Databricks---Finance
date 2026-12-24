@@ -66,7 +66,7 @@ Le projet comprend quatre vues principales :
 
 * Microsoft Databricks
 * Python / PySpark
-* ADLS Gen2
+* ADLS Gen2/Blob
 * SQL Server / SQL
 * Delta Lake
 * Unity Catalog
